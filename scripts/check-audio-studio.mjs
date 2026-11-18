@@ -14,7 +14,7 @@ const context=vm.createContext({console,document:doc,navigator:{language:'en'},l
   request:async(path,options={})=>{requests.push({path,...options});if(path.includes('/jobs/'))return{id:'job-1',kind:'speech',status:'paused',progress:{stage:'paused'}};if(path==='/speech')return{id:'job-1',kind:'speech',status:'queued'};return{items:[]};},
 });context.window={addEventListener(){},scrollTo(){}};
 let source=fs.readFileSync(`${base}/js/app.js`,'utf8').replace(/^import .*;\n/gm,'').replaceAll('import.meta.url',JSON.stringify('https://www.xmaillc.com/audio-studio/js/app.js')).replace('initialize().catch(showError);','');
-source+='\nglobalThis.TEST={state,render,featureAvailable,renderComingSoon,releaseRequestID,voiceStillAvailable,projectNeedsMissingVoice,renderClone,renderVoices,renderVlog,renderDub,renderCover,renderMusic,renderAssistant,renderCreations,renderAccount,renderJobs,requestID,validMusic,clearAccount,submitJob,refreshData,mergeCloudJobs,restoreJobHints,projectHasActiveJob,pollJob};';
+source+='\nglobalThis.TEST={state,editSuggestionsPanel,analysisAllowance,render,featureAvailable,renderComingSoon,releaseRequestID,voiceStillAvailable,projectNeedsMissingVoice,renderClone,renderVoices,renderVlog,renderDub,renderCover,renderMusic,renderAssistant,renderCreations,renderAccount,renderJobs,requestID,validMusic,clearAccount,submitJob,refreshData,mergeCloudJobs,restoreJobHints,projectHasActiveJob,pollJob};';
 vm.runInContext(source,context);const T=context.TEST;
 const voices=JSON.parse(fs.readFileSync(`${base}/voices/catalog.json`)).items;
 T.state.catalog=voices;T.state.voices=[{id:'own',name:'Owned voice',language:'en',kind:'user'}];
@@ -223,4 +223,16 @@ console.log(`PASS: ${snapshots.length} bilingual/workflow HTML renders, 34 uniqu
   T.state.route='clone';T.render();assert(doc.querySelector('#sidebar').innerHTML.includes('href="#dub"'));
   T.state.config=null;assert(T.featureAvailable('dub'),'before /config loads the entries stay visible');T.state.config=savedConfig;
   console.log('PASS: video dubbing and AI narration appear only when /config reports them; otherwise no /vlogs request and a coming-soon page.');
+}
+{
+  // Editing suggestions and the daily analysis allowance.
+  lang='zh';
+  const html=T.editSuggestionsPanel({suggestions:[{start:62,end:65.4,kind:'trim',text:'剪掉 <b>晃动</b> 的结尾'},{start:3,end:3,kind:'b_roll',text:'补一个手部特写'}],suggestions_available:true});
+  assert(html.includes('1:02–1:05')&&html.includes('0:03')&&!html.includes('0:03–'),'time ranges are shown as m:ss, a moment without a range');
+  assert(html.includes('剪短')&&html.includes('补镜头'),'kinds are labelled');assert(!html.includes('<b>晃动</b>')&&html.includes('&lt;b&gt;'),'suggestion text is escaped');
+  assert(T.editSuggestionsPanel({suggestions:[],suggestions_available:false}).includes('没能生成剪辑建议'));
+  assert.equal(T.editSuggestionsPanel({facts:[]}),'','older scripts without suggestions show no panel');
+  T.state.session={...T.state.session,limits:{vlog_daily:3,vlog_used_today:1,resets_at:0}};assert(T.analysisAllowance().includes('2/3'));
+  T.state.session={...T.state.session,limits:null};assert.equal(T.analysisAllowance(),'');lang='en';
+  console.log('PASS: editing suggestions render escaped with labelled kinds and m:ss ranges; the remaining daily analyses are shown.');
 }

@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=20261117-2';
+import { t } from './i18n.js?v=20261118-1';
 
 export const API_BASE = 'https://api-voiceclone.xmaillc.com/web-studio/api';
 let csrfToken = null;
@@ -100,6 +100,7 @@ export function errorMessage(error) {
   else if (/mic_unsupported/.test(lower)) message = t('This browser cannot record audio. Upload a recording or open this page in a current browser.', '此浏览器无法录音，请上传已有录音，或使用较新的浏览器打开此页面。');
   else if (/connection|network|timeout|upstream_unavailable/.test(lower)) message = t('The connection was interrupted. Check your connection and retry; a submitted task may still be running.', '连接中断，请检查网络后重试；已提交的任务可能仍在运行。');
   else if (/not_configured|configuration/.test(lower)) message = t('The creation service is not ready. Your draft is saved; please try later or contact support.', '创作服务尚未就绪。草稿已保留，请稍后重试或联系支持。');
+  else if (/daily_limit/.test(lower)) message = t("Today's video analyses are used up (Pro 3, Pro Max 20 a day). They reset at 00:00 UTC; failed analyses are not counted.", '今天的视频分析次数已用完（Pro 每天 3 次，Pro Max 每天 20 次），UTC 0 点（北京时间 8 点）重置，失败的不计次数。');
   else if (/capacity|quota|rate_limit|queue_full/.test(lower) || error?.status === 429) message = t('The service is busy or its available allowance has been reached. Keep your draft and try again later.', '服务繁忙或可用额度不足。请保留草稿，稍后重试。');
   else if (/voice.*unavailable|voice.*not_found/.test(lower)) message = t('This voice is no longer available. Choose another voice and try again.', '此音色已不可用，请选择其他音色后重试。');
   else if (/audio|decode|format|file_type|file_invalid/.test(lower)) message = t('The audio file could not be read. Try a WAV, MP3 or M4A recording and submit it again.', '无法读取该音频文件，请换用 WAV、MP3 或 M4A 录音后重试。');

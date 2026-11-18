@@ -82,3 +82,9 @@ audio.upload-preview{max-height:none;background:transparent;border:0;box-shadow:
 ::selection{background:#54d5c855;color:#fff}
 @media(max-width:700px){.heading-wave{display:none}.sidebar{background:#061a1aee}.page-heading h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.heading-wave i{animation:none;transform:scaleY(.7)}.button.primary:hover:not(:disabled),.voice-card:hover{transform:none}}
+.edit-suggestions{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.edit-suggestions li{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:baseline;padding:12px 14px;border-radius:12px;background:#061a1a;border:1px solid #ffffff14}
+.edit-suggestions p{margin:0;color:#d7e6e1;font-size:13px}
+.edit-time{font-variant-numeric:tabular-nums;color:var(--gold);font-size:12px;font-weight:650;white-space:nowrap}
+.allowance{color:#bdeee8}
+@media(max-width:700px){.edit-suggestions li{grid-template-columns:auto 1fr}.edit-suggestions p{grid-column:1/-1}}
