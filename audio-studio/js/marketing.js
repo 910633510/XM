@@ -44,11 +44,17 @@ export function attribution() {
 }
 
 export function track(name, data={}, id=crypto.randomUUID()) {
-  if (allowed() && initialized && id) window.fbq('track', name, data, {eventID:id});
+  if (!allowed() || !initialized || !id) return;
+  // Extensions may disable the Pixel between initialization and a paid action.
+  try { window.fbq?.('track', name, data, {eventID:id}); } catch {}
 }
 
 function activate() {
   if (!allowed()) return;
+  if (!choice.used) {
+    choice = {...choice,used:true};
+    save('localStorage',choiceKey,choice);
+  }
   captureCampaign();
   if (!initialized) {
     const fbq = function(...args) {
@@ -64,7 +70,7 @@ function activate() {
     script.async = true; script.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.append(script);
     initialized = true;
-  } else window.fbq('consent','grant');
+  } else { try { window.fbq?.('consent','grant'); } catch {} }
   if (!pageSeen) { pageSeen = true; track('PageView'); }
 }
 
@@ -80,7 +86,12 @@ export async function flushWithdrawals() {
 }
 
 function deactivate() {
-  if (initialized) window.fbq('consent','revoke');
+  if (initialized && window.fbq) {
+    if (!window.fbq.callMethod && Array.isArray(window.fbq.queue)) {
+      window.fbq.queue = window.fbq.queue.filter(args => args[0] !== 'track');
+    }
+    try { window.fbq('consent','revoke'); } catch {}
+  }
   campaign = {};
   save('sessionStorage',campaignKey,{});
   for (const name of ['_fbp','_fbc']) {
@@ -97,12 +108,12 @@ export function configureMarketing(id) {
 
 export function chooseMarketing(status) {
   const previous = choice;
-  choice = status === 'accept' ? {status,id:previous.id || crypto.randomUUID()} : {status:'reject'};
+  choice = status === 'accept' ? {...previous,status,id:previous.id || crypto.randomUUID()} : {status:'reject'};
   save('localStorage',choiceKey,choice);
   if (status === 'accept') activate();
   else {
     deactivate();
-    if (previous.id && pixel) {
+    if (previous.id && previous.used) {
       const pending = read('localStorage',pendingKey,[]);
       save('localStorage',pendingKey,[...new Set([...pending,previous.id])]);
       return flushWithdrawals();

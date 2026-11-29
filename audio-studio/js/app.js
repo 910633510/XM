@@ -185,7 +185,16 @@ let settingsOpen = false;
 let pendingTier = '';
 const returnParams = new URLSearchParams(location.search);
 const paymentOutcome = returnParams.get('billing') || returnParams.get('checkout');
-const returnAttempt = returnParams.get('attempt');
+const receiptKey = 'xsimple-pending-checkout';
+let returnAttempt = paymentOutcome === 'success' ? returnParams.get('attempt') : null;
+try {
+  if (returnAttempt) sessionStorage.setItem(receiptKey,JSON.stringify({id:returnAttempt,at:Date.now()}));
+  else if (!paymentOutcome) {
+    const saved = JSON.parse(sessionStorage.getItem(receiptKey));
+    if (saved?.at > Date.now()-86400000) returnAttempt=saved.id;
+  }
+} catch {}
+let checkingPayment = false;
 if (paymentOutcome) {
   for (const key of ['billing','checkout','attempt']) returnParams.delete(key);
   history.replaceState(null,'',location.pathname+(returnParams.size?'?'+returnParams:'')+location.hash);
@@ -560,7 +569,7 @@ async function initialize() {
   configureMarketing(state.config?.meta_pixel_id);
   flushWithdrawals().catch(showError);
   render();if(state.configError)showError(state.configError);
-  if(paymentOutcome)verifyPaymentReturn();
+  if(paymentOutcome || returnAttempt)verifyPaymentReturn();
 }
 function clearAccount() {
   flushLocal();state.googleGeneration++;for(const timer of state.timers.values())clearTimeout(timer);state.timers.clear();state.polling.clear();state.dismissedJobs.clear();
@@ -597,8 +606,10 @@ async function completeGoogleSignIn(credential,csrf) {
     if (registered.registration_event_id) track('CompleteRegistration',{},registered.registration_event_id);
     await loadSession();if(!state.session.user)throw new StudioError('WEB_GOOGLE_VERIFICATION');
     await refreshData();
+    if (returnAttempt) { await verifyPaymentReturn(); return; }
     if (pendingTier) {
       const tier = pendingTier; pendingTier = '';
+      if (state.session.entitlements?.shared_video_allowance) { navigate('account'); return; }
       if (!state.session.entitlements?.speech) { await startCheckout(tier); return; }
     }
     saveLocal();notify(t('You are signed in. Your studio is ready.','登录成功，可以继续创作。'));navigate(state.returnRoute||'clone');state.returnRoute=null;
@@ -737,20 +748,32 @@ async function billingRedirect(path,body={},plan=null){
 async function verifyPaymentReturn(){
   const outcome=paymentOutcome;
   if(outcome==='cancelled'||outcome==='cancel'){notify(t('Checkout was closed. Your account access has not been changed by this page.','付款页面已关闭，本页面不会自行更改账户权限。'));return;}
-  if(outcome!=='success')return;
+  if((outcome!=='success' && !returnAttempt) || checkingPayment)return;
+  if(!state.session.user) {
+    navigate('account'); notify(t('Sign in with the account you used at checkout to confirm your payment.','请使用结账时的账号登录，查看付款状态。')); return;
+  }
+  checkingPayment=true;
+  try {
   navigate('account');notify(t('Checking your payment with the service…','正在向服务核对付款状态…'));
   for(let attempt=0;attempt<6;attempt++){
     try{
       await loadSession();render();
       const receipt = state.session.user && returnAttempt ? await request('/billing/receipt/'+encodeURIComponent(returnAttempt)) : null;
-      if(receipt?.paid && receipt.event_id) {
+      if(receipt?.paid) {
         const {value,currency,content_name} = receipt;
-        track('Purchase',{value,currency,content_name},receipt.event_id);
+        if(receipt.event_id) track('Purchase',{value,currency,content_name},receipt.event_id);
+        returnAttempt=null;
+        try { sessionStorage.removeItem(receiptKey); } catch {}
+        notify(state.session.entitlements?.speech ? t('Your membership access is active.','会员权限已生效。') :
+          t('Payment confirmed. Refresh Account to check your access.','已确认付款，请刷新账户查看权限。'));
+        return;
       }
-      if(state.session.user && state.session.entitlements?.speech && (!returnAttempt || receipt?.paid)){notify(t('Your membership access is active.','会员权限已生效。'));return;}}catch{}
+      if(!returnAttempt && state.session.entitlements?.speech){notify(t('Your membership access is active.','会员权限已生效。'));return;}
+    }catch{}
     await new Promise(resolve=>setTimeout(resolve,2000));
   }
   notify(t('Payment confirmation is still pending. Refresh Account shortly; do not pay again to retry. (WEB_PAYMENT_PENDING)','付款确认仍在处理中，请稍后刷新账户；无需重复付款。（WEB_PAYMENT_PENDING）'),true);
+  } finally { checkingPayment=false; }
 }
 
 document.addEventListener('click',event=>{
@@ -806,7 +829,7 @@ document.addEventListener('click',event=>{
     'pause-job':async()=>{const job=await request(`/jobs/${encodeURIComponent(id)}/pause`,{method:'POST',body:{}});state.jobs.set(id,{...state.jobs.get(id),...(job?.job||job)});saveLocal();},
     'resume-job':async()=>{const job=await request(`/jobs/${encodeURIComponent(id)}/resume`,{method:'POST',body:{}});state.jobs.set(id,{...state.jobs.get(id),...(job?.job||job)});pollJob(id);saveLocal();},
     'cancel-job':async()=>{if(!confirm(t('Cancel this task? Finished project parts will be kept.','取消此任务？项目中已完成的片段会保留。')))return;const job=await request(`/jobs/${encodeURIComponent(id)}`,{method:'DELETE'});state.jobs.set(id,{...state.jobs.get(id),...(job?.job||job),status:job?.status||'cancelled'});await refreshData();saveLocal();},
-    refresh:()=>refreshData(),'refresh-session':async()=>{await loadSession();await refreshData();notify(t('Account status refreshed.','账户状态已刷新。'));},
+    refresh:()=>refreshData(),'refresh-session':async()=>{await loadSession();await refreshData();if(returnAttempt){await verifyPaymentReturn();return;}notify(t('Account status refreshed.','账户状态已刷新。'));},
     logout:async()=>{await request('/auth/logout',{method:'POST',body:{}});window.google?.accounts?.id?.disableAutoSelect();clearAccount();navigate('account');},
     'choose-tier':()=>startCheckout(id),'billing-portal':()=>billingRedirect('/billing/portal'),
   };
