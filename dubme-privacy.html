@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XM LLC | DubMe Privacy Policy</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="privacy-page">
+    <header class="top-bar">
+      <div class="container">
+        <div class="logo">XM LLC</div>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="products.html">Products</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="privacy-hero">
+        <div class="container">
+          <p class="eyebrow">Product Privacy Report</p>
+          <h1>DubMe Privacy Policy</h1>
+          <p>
+            DubMe: AI Video Translator translates the speech in a video you choose
+            and re-voices it in another language with a voice cloned from the
+            speaker in that video. This page explains what the App sends, why, and
+            who processes it.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#policy">Jump to Policy</a>
+            <a class="btn secondary" href="index.html#privacy">Back to XM LLC</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="legal privacy-details" id="policy">
+        <div class="container">
+          <p class="effective-date">Effective: December 1, 2026</p>
+          <div class="policy-grid">
+            <article class="policy">
+              <h3>Data we collect</h3>
+              <ul>
+                <li>
+                  The video you pick for dubbing, including its audio, is uploaded
+                  only after you tap Translate and confirm that you own the voice in
+                  it or have permission to use it.
+                </li>
+                <li>
+                  From that video our service creates a transcript, a translation,
+                  a short voice reference cut from the speaker's own speech, the
+                  dubbed audio and the finished video.
+                </li>
+                <li>
+                  Translations you edit in the App are sent to our service so the
+                  dub uses your wording.
+                </li>
+                <li>
+                  To unlock DubMe Pro, the App sends Apple's signed record of your
+                  subscription. We use its transaction identifier to keep your
+                  workspace; we do not receive your name, email address or Apple ID.
+                </li>
+                <li>We do not create user accounts or ask for an email address.</li>
+                <li>We do not track you or use the Identifier for Advertisers (IDFA).</li>
+                <li>We do not use analytics, crash-reporting or advertising SDKs.</li>
+                <li>
+                  The App reads only the video you select with the system photo
+                  picker, and asks for add-only Photos access when you save a
+                  finished video. It does not use the Camera, Microphone, Contacts
+                  or Location.
+                </li>
+              </ul>
+            </article>
+            <article class="policy">
+              <h3>How we use data</h3>
+              <p>
+                Uploaded videos and everything made from them are used only to
+                provide the dub you asked for: recognizing and translating speech,
+                synthesizing the new voice, aligning it with the video and returning
+                the result to you. Voice references are used only for your own
+                videos and never offered to other users. We do not use your videos
+                or voice to train models, and we do not sell user data or use it for
+                advertising.
+              </p>
+            </article>
+            <article class="policy">
+              <h3>Third parties</h3>
+              <p>
+                Speech recognition, voice cloning, speech synthesis and video
+                processing run on XM LLC's own servers. To translate, the recognized
+                text of your video (not the audio or video) is sent to OpenAI, which
+                processes it under its API data policies. Purchases are handled by
+                Apple through the App Store and StoreKit under Apple's privacy
+                policies.
+              </p>
+            </article>
+            <article class="policy">
+              <h3>Retention and deletion</h3>
+              <p>
+                Temporary audio files are deleted when a dub finishes. Your source
+                video, transcript, translation and finished video stay in a private
+                workspace tied to your subscription so you can edit and download them
+                again. To have your workspace deleted, email us from the App's
+                Settings page and include the request code shown there; we delete it
+                within 30 days.
+              </p>
+            </article>
+            <article class="policy">
+              <h3>Children’s privacy</h3>
+              <p>
+                The App is not directed to children under 13 (or the age required in
+                your region). We do not knowingly collect data from children.
+              </p>
+            </article>
+            <article class="policy">
+              <h3>Security</h3>
+              <p>
+                Uploads and downloads use encrypted connections. Each workspace is
+                reachable only with a session issued for that subscription.
+              </p>
+            </article>
+            <article class="policy">
+              <h3>Changes to this policy</h3>
+              <p>
+                If DubMe adds features that collect additional data, we will update
+                this policy and the App's privacy disclosures before those changes
+                go live.
+              </p>
+            </article>
+            <article class="policy">
+              <h3>How to contact us</h3>
+              <p>
+                If you have questions, email
+                <a href="mailto:xm910llc@gmail.com">xm910llc@gmail.com</a>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div>
+          <strong>XM LLC</strong>
+        </div>
+        <div class="footer-meta">
+          <p>© <span id="year"></span> XM LLC. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
