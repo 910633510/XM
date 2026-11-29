@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=20261118-1';
+import { t } from './i18n.js?v=20261129-1';
 
 export const API_BASE = 'https://api-voiceclone.xmaillc.com/web-studio/api';
 let csrfToken = null;
@@ -25,10 +25,11 @@ export function apiURL(path) {
   return API_BASE + '/' + path.replace(/^\/?(?:api\/)?/, '');
 }
 
-export async function request(path, { method = 'GET', body, signal, blob = false, allowAnonymous = false } = {}) {
+export async function request(path, { method = 'GET', body, signal, requestID, blob = false, allowAnonymous = false } = {}) {
   const generation = sessionGeneration;
   const headers = new Headers({ Accept: blob ? 'audio/*,application/octet-stream' : 'application/json' });
   const mutation = !['GET', 'HEAD'].includes(method.toUpperCase());
+  if (requestID) headers.set('X-Request-ID',requestID);
   if (mutation && csrfToken) headers.set('X-CSRF-Token', csrfToken);
   if (body !== undefined && !(body instanceof FormData)) { headers.set('Content-Type', 'application/json'); body = JSON.stringify(body); }
   const controller = new AbortController();
@@ -71,7 +72,7 @@ export function errorMessage(error) {
   else if (/storage|disk/.test(lower)) message = t('The service cannot safely save more audio right now. Keep your draft and contact support before retrying.', '服务目前无法安全保存更多音频，请保留草稿，联系支持后再试。');
   else if (/version|conflict|stale/.test(lower)) message = t('This project changed elsewhere. Reopen it before saving again; your unsaved draft is still shown here.', '项目已在其他位置更新。当前未保存内容仍显示在此，请重新打开项目后再保存。');
   else if (/speech_text_empty/.test(lower)) message = t('Write the script you want this voice to read.', '请先填写要朗读的文稿。');
-  else if (/speech_text_too_long/.test(lower)) message = t('A voiceover can be up to 500 characters. Shorten the script or split it into parts.', '每段配音最多 500 字，请缩短文稿或分段生成。');
+  else if (/speech_text_too_long/.test(lower)) message = t('A voiceover can be up to 2,000 characters. Shorten the script or split it into parts.', '每段配音最多 2,000 字，请缩短文稿或分段生成。');
   else if (/voice_required/.test(lower)) message = t('Choose a voice before generating.', '请先选择音色再生成。');
   else if (/video_too_long/.test(lower)) message = t('This video is longer than the 10-minute dubbing limit. Trim it and upload the part you need.', '视频超过配音的 10 分钟上限，请剪短后上传需要的部分。');
   else if (/video_too_large/.test(lower)) message = t('This video is larger than 300 MB. Export a smaller file and try again.', '视频超过 300 MB，请导出较小的文件后重试。');

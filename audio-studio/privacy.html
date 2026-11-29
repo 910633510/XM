@@ -14,7 +14,7 @@
 <main>
   <h1>Audio Studio on the web</h1>
   <p>Privacy and membership information · 网页版隐私与会员说明</p>
-  <p>Updated October 30, 2026 · 更新于 2026 年 10 月 30 日</p>
+  <p>Updated November 29, 2026 · 更新于 2026 年 11 月 29 日</p>
   <nav aria-label="Page sections"><a href="#english">English</a><a href="#chinese" lang="zh-Hans">简体中文</a><a href="#membership">Web membership</a></nav>
   <section id="english" lang="en">
     <h2>Web privacy notice</h2>
@@ -29,6 +29,12 @@
     <p>Before you use AI draft generation or revision, the workspace asks you to agree to send your creative brief, script or lyrics, settings and voice names/identifiers to OpenAI. These requests use the OpenAI API to prepare a plan. This planning integration does not send the voice-reference recordings or source-song audio to OpenAI. The separate audio-generation services still process the audio needed for synthesis.</p>
     <h3>Membership and payments</h3>
     <p>Stripe hosts the web subscription checkout and billing portal. We use customer, subscription, price, payment-state and billing-event identifiers to verify web access and process payment changes. Payment-card details are entered on Stripe's checkout, not stored by the audio workspace. Web purchases and Apple in-app purchases are separate; Google sign-in does not automatically link an Apple subscription or synchronize native-app files.</p>
+    <p>Checkout receives your verified account email, a web account identifier and your chosen plan. If you accept marketing measurement, campaign tags from your visit can accompany the checkout and subscription in Stripe metadata.</p>
+    <h3 id="marketing">Marketing cookies and Meta ad measurement</h3>
+    <p>Accept and Reject are available when you visit the studio. We save your choice in local storage on this browser. Google sign-in and Stripe checkout work with either choice. Open Cookie settings in the studio footer to change it.</p>
+    <p>When measurement is configured and you accept, the Meta Pixel can load and use the _fbp browser cookie and _fbc ad-click identifier. It reports visits, views of pricing, first registration, checkout starts and confirmed purchases. Meta can receive the page address, campaign tags, IP address, browser user agent and, for checkout or purchase, the selected plan, value and currency.</p>
+    <p>With the same consent, our service can also send first registration and confirmed initial subscription purchases to Meta through its Conversions API. We keep consent and attribution with the checkout attempt so that a paid purchase can be reported even if you close the tab. These events can include a SHA-256 hash of your trimmed, lowercase verified email, IP address, user agent, available browser and ad-click identifiers, campaign tags and a shared event ID so Meta can match the browser and server reports.</p>
+    <p>To withdraw, open Cookie settings and select Reject. This stops future browser reporting, clears the studio’s marketing cookies and requests cancellation of pending server reports associated with this browser choice. Withdrawal applies going forward. Reports already sent to Meta and Stripe payment records are separate. If your device is offline, reopen the studio online to finish the request.</p>
     <h3>Storage, deletion and service records</h3>
     <p>Saved web projects, uploads and creations remain available until you remove them or delete the web account. Deleting a workspace item removes the corresponding item from the web workspace. Account deletion revokes web sessions and removes that account's workspace data. Exported downloads, payment records, backups and processing copies in separate generation services are not all automatically erased by these actions.</p>
     <p>Stopping or pausing a job does not guarantee that an already-submitted upstream generation stops immediately. Operational logs, anti-abuse records and billing-event records may remain for service operation and payment handling. For help locating or deleting processing copies, contact <a href="../index.html#contact">XM LLC support</a> with the feature, approximate time and job identifier. Do not send passwords, session cookies or API keys.</p>
@@ -53,6 +59,12 @@
     <h3>订阅与支付</h3>
     <p>网页订阅通过 Stripe 的结账和账单页面处理。网站使用客户、订阅、价格及支付状态等记录验证权益，不保存你在 Stripe 输入的银行卡资料。购买前会显示实际价格、币种和月度续费信息。可在账户页面管理或取消订阅；支付完成后的网页跳转本身不会授予会员。</p>
     <p>网页订阅与 Apple App 内购买相互独立。Google 登录不会自动关联 Apple 会员或同步原生 App 文件。删除作品不等于取消订阅；删除网页账户前请先管理有效订阅。</p>
+    <p>Stripe 会收到已验证的账户邮箱、网页账户标识和所选方案。接受营销衡量后，本次访问的广告活动标签可随结账与订阅保存在 Stripe 元数据中。</p>
+    <h3>营销 Cookie 与 Meta 广告衡量</h3>
+    <p>你可以接受或拒绝营销衡量。选择会保存在本浏览器的本地存储中，两种选择都可使用 Google 登录及 Stripe 结账。可随时通过工作台页脚的“Cookie 设置”修改。</p>
+    <p>仅当广告衡量已配置且你已接受时，才加载 Meta Pixel，并可能使用 _fbp 浏览器 Cookie 与 _fbc 广告点击标识。它会报告访问、查看价格、首次注册、开始结账及确认购买。Meta 可收到页面地址、广告活动标签、IP 地址、浏览器用户代理，以及结账或购买的方案、金额和币种。</p>
+    <p>在同一授权下，服务端也可通过 Meta Conversions API 报告首次注册和首次订阅付款。结账记录保存同意状态与归因资料，即使关闭网页也可报告已完成的付款。信息可包括经过去空格、转小写及 SHA-256 哈希处理的已验证邮箱、IP 地址、浏览器用户代理、浏览器与点击标识、广告活动标签，以及供浏览器和服务端去重的事件 ID。</p>
+    <p>在“Cookie 设置”中选择“拒绝”，即可停止后续浏览器报告、清除本站营销 Cookie，并请求撤销与该次授权有关的待发服务端报告。撤回对后续处理生效；此前已发送给 Meta 的报告及 Stripe 支付记录单独处理。离线时，请联网后重新打开工作台以完成请求。</p>
     <h3>保存与删除</h3>
     <p>上传声音、项目和作品保留在网页账户中，直到你删除相关内容或账户。账户删除会撤销网页会话并移除该账户的工作台数据，但已下载的文件、支付记录、备份和独立生成服务中的处理副本不会因此全部自动删除。暂停或取消也不保证已经提交的上游生成立即停止。</p>
     <p>如需查找或删除服务端处理副本，请联系 <a href="../index.html#contact">XM LLC 支持</a>，提供功能、时间和任务标识；不要发送密码、Cookie 或 API 密钥。生产连接使用 HTTPS，服务端按账户隔离私有文件和任务；这不代表内容匿名或采用端到端加密。</p>

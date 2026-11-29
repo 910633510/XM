@@ -1,6 +1,7 @@
-import { request, setCSRFToken, onAuthExpired, errorMessage, StudioError, API_BASE } from './api.js?v=20261118-1';
-import { t, getLanguage, setLanguage, dateLabel, durationLabel } from './i18n.js?v=20261118-1';
-import { setDraftOwner, readDrafts, saveDrafts } from './storage.js?v=20261118-1';
+import { attribution, chooseMarketing, configureMarketing, flushWithdrawals, hasChoice, track, watchPricing } from './marketing.js?v=20261129-1';
+import { request, setCSRFToken, onAuthExpired, errorMessage, StudioError, API_BASE } from './api.js?v=20261129-1';
+import { t, getLanguage, setLanguage, dateLabel, durationLabel } from './i18n.js?v=20261129-1';
+import { setDraftOwner, readDrafts, saveDrafts } from './storage.js?v=20261129-1';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -13,7 +14,7 @@ const videoFeature = { dub:'dubbing', vlog:'vlog' };
 const featureAvailable = route => !videoFeature[route] || !state.config || !!state.config[videoFeature[route]];
 const activeStatuses = new Set(['queued', 'running', 'paused']);
 // Same per-request cap as the iOS app's Pro tier; the textarea, its counter and the submit check all use it.
-const SPEECH_MAX_CHARS = 500;
+const SPEECH_MAX_CHARS = 2000;
 const navNames = () => ({ clone:t('Voice clone','声音克隆'), voices:t('AI voices','AI 声库'), vlog:t('AI narration','AI 旁白'), dub:t('Video dubbing','视频配音'), cover:t('Song cover','歌曲翻唱'), music:t('Music studio','音乐创作'), assistant:t('Creative assistant','创作助手'), creations:t('Creations','我的作品'), account:t('Account','账户') });
 const vlogStyles = () => [['daily',t('Plain & casual','平实自然')],['slow_life',t('Calm & slow','舒缓安静')],['casual_funny',t('Light & funny','轻松幽默')],['travel',t('Curious','好奇观察')],['food',t('Sensory','感官细节')],['custom',t('My own tone','自定义')]];
 const vlogGenres = () => [['auto',t('Detect automatically','自动识别')],['vlog',t('Life vlog','生活 vlog')],['promo',t('Product / ad','产品·广告')],['tutorial',t('Tutorial','教程')],['documentary',t('Scenery / documentary','风景·纪录')]];
@@ -60,7 +61,7 @@ const emptyForms = () => ({
   assistant:{ mode:'narration', title:'', prompt:'', revision:'', target:'', consent:false, language:getLanguage() },
 });
 const state = { route:routes.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'clone', config:null, configError:null,
-  session:{user:null,entitlements:{}}, catalog:[], voices:[], creations:[], projects:[], vlogs:[], currentVlogID:null, vlogDraft:null, vlogDirty:false, prices:[], jobs:new Map(), timers:new Map(), polling:new Set(), dismissedJobs:new Set(),
+  session:{user:null,entitlements:{}}, catalog:[], voices:[], creations:[], projects:[], vlogs:[], currentVlogID:null, vlogDraft:null, vlogDirty:false, jobs:new Map(), timers:new Map(), polling:new Set(), dismissedJobs:new Set(),
   forms:emptyForms(), currentProject:null, projectDirty:false, selected:[], voiceFilter:'all', voiceSearch:'', creationFilter:'all',
   coverFile:null, dubFile:null, vlogFile:null, voiceFile:null, voiceName:'', voiceLanguage:getLanguage(), voiceConsent:false, recorder:null, recording:false, recordingStart:0,
   busy:new Set(), requestIds:{}, voicesLoadedFor:null, returnRoute:null, audioObjectURL:null, videoObjectURL:null, transcript:null, noticeTimer:null, googlePromise:null, googleGeneration:0,
@@ -180,6 +181,65 @@ function requestID(key,payload) {
   const id=uid(); state.requestIds[key]={id,signature}; flushLocal();return id;
 }
 
+let settingsOpen = false;
+let pendingTier = '';
+const returnParams = new URLSearchParams(location.search);
+const paymentOutcome = returnParams.get('billing') || returnParams.get('checkout');
+const returnAttempt = returnParams.get('attempt');
+if (paymentOutcome) {
+  for (const key of ['billing','checkout','attempt']) returnParams.delete(key);
+  history.replaceState(null,'',location.pathname+(returnParams.size?'?'+returnParams:'')+location.hash);
+}
+
+function renderConsent() {
+  const banner = $('#marketing-choice');
+  banner.hidden = hasChoice() && !settingsOpen;
+  banner.innerHTML = `<div><strong>${t('Marketing cookies','营销 Cookie')}</strong>
+    <p>${t('Allow Meta to measure visits, sign-ups and purchases from ads? You can use the studio either way.','是否允许 Meta 衡量广告带来的访问、注册及购买？两种选择均可使用工作台。')} <a href="privacy.html#marketing">${t('Privacy details','隐私详情')}</a></p></div>
+    <div class="choice-actions">${button('accept-marketing',t('Accept','接受'))}${button('reject-marketing',t('Reject','拒绝'))}</div>`;
+  $('#studio-footer').innerHTML = `<span>XM LLC</span><a href="privacy.html">${t('Web privacy','网页版隐私')}</a><a href="#cookie-settings" data-action="cookie-settings">${t('Cookie settings','Cookie 设置')}</a>`;
+}
+
+function plans() {
+  return state.config?.tiers || [
+    {tier:'pro',name:'Pro',limits:{video_daily:3,speech_characters:2000}},
+    {tier:'pro_max',name:'Pro Max',limits:{video_daily:20,speech_characters:2000}}
+  ];
+}
+
+function pricingCards() {
+  const ent = state.session.entitlements || {};
+  return `<section data-pricing><h2>${t('Monthly plans','月度订阅')}</h2><div class="tier-grid">${plans().map(plan=>{
+    const available = state.config?.billing_enabled && plan.available;
+    const daily = Number(plan.limits.video_daily), chars = Number(plan.limits.speech_characters).toLocaleString();
+    const current = ent.tier === plan.tier;
+    const action = ent.shared_video_allowance ? 'billing-portal' : 'choose-tier';
+    const label = current ? t('Current plan','当前方案') : ent.shared_video_allowance ? t('Change plan','更改方案') : t('Choose ','选择 ')+plan.name;
+    return `<article class="tier"><h3>${esc(plan.name)}</h3><p class="tier-price">${available ? esc(priceLabel(plan))+' <small>/ '+t('month','月')+'</small>' : t('Subscriptions unavailable','暂未开放订阅')}</p>
+      <ul><li>${t(`${daily} video analyses per UTC day`,`每个 UTC 日可分析 ${daily} 次视频`)}</li>
+      <li>${t(`Unlimited voiceovers, up to ${chars} characters each`,`语音生成不限次数，每次最多 ${chars} 字符`)}</li></ul>
+      ${available ? button(action,label,{id:plan.tier,isDisabled:current||busy('billing')}) : ''}</article>`;
+  }).join('')}</div></section>`;
+}
+
+function renderLanding() {
+  const zh = getLanguage()==='zh';
+  return `<section class="ad-hero"><div><p class="eyebrow">Video Dub</p>
+    <h1>${t('Your footage. Your voice.','你的画面，你的声音。')}</h1>
+    <p>${t('AI writes the narration for your video and voices it in your cloned voice. Review the script, edit a line, then create your voiceover.','AI 为你的视频撰写旁白，用你克隆的声音朗读。先审阅文稿，逐句修改，再生成配音。')}</p>
+    ${button('start-google',t('Start with Google','使用 Google 开始'),{tone:'primary'})}</div>
+    <figure class="voice-demo"><figcaption>${t('Listen to a studio voice','试听工作室音色')}</figcaption>
+      <strong>${zh?'小涵':'Ava'}</strong><p>${t('English · Warm and calm','中文 · 温柔沉稳')}</p>
+      <audio controls preload="none" src="voices/${zh?'voice-19af5a56d4a979':'voice-6d543578567bee'}.mp3"></audio></figure></section>
+    <section class="voice-options"><div><h2>${t('Clone your own voice','克隆你自己的声音')}</h2><p>${t('Record a clear sample, then read your next script in your own voice. Only upload recordings and footage you have permission to use.','录下一段清晰的声音，用自己的音色朗读下一篇文稿。请仅上传已获授权的录音和视频。')}</p></div>
+    <div><h2>${t('Choose an AI voice','选择 AI 音色')}</h2><p>${t('Explore the voice library and listen before choosing a narrator for your video.','浏览音色库，试听后为你的视频选择旁白。')}</p></div></section>
+    ${pricingCards()}
+    <section class="ad-faq"><h2>${t('Common questions','常见问题')}</h2>
+    <details><summary>${t('What counts as a video analysis?','什么算一次视频分析？')}</summary><p>${t('Writing or rewriting a narration script and analysing a video for dubbing share one daily allowance. It resets at midnight UTC.','生成或重写旁白文稿、分析配音视频，共用每日额度。额度于 UTC 零点重置。')}</p></details>
+    <details><summary>${t('Can I edit the narration?','可以修改旁白吗？')}</summary><p>${t('Yes. Review the generated lines and timing before voicing the video.','可以。在生成语音前，你可以检查并编辑台词和时间。')}</p></details>
+    <details><summary>${t('How do I change or cancel my plan?','如何更改或取消方案？')}</summary><p>${t('Open Account and choose Manage subscription to switch plans or cancel through Stripe.','在账户中选择“管理订阅”，通过 Stripe 更改或取消方案。')}</p></details></section>`;
+}
+
 function render() {
   const focused=document.activeElement;
   const focusID=focused?.id, selection=typeof focused?.selectionStart==='number'?[focused.selectionStart,focused.selectionEnd]:null;
@@ -187,7 +247,11 @@ function render() {
   $('#app-header').innerHTML=`<a class="studio-brand" href="./"><span class="brand-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Xsimple<span class="brand-sub">Audio Studio</span></span></a><div class="header-actions"><a class="website-link" href="../index.html#products">${t('Company apps','公司产品')}</a><button class="language-button" type="button" data-action="language" aria-label="${t('Switch to Chinese','切换为英文')}">${getLanguage()==='zh'?'EN':'中文'}</button><button class="account-button" type="button" data-action="account"><span class="account-dot" aria-hidden="true">${esc(state.session.user?.name?.[0]?.toUpperCase()||'G')}</span><span>${esc(state.session.user?.name||t('Sign in','登录'))}</span></button></div>`;
   $('#sidebar').innerHTML=`<p class="nav-caption">${t('YOUR WORKSPACE','你的工作台')}</p><div class="nav-items">${routes.filter(featureAvailable).map(route=>`<a class="nav-item${state.route===route?' active':''}" href="#${route}"${state.route===route?' aria-current="page"':''}><span aria-hidden="true">${icons[route]}</span>${navNames()[route]}</a>`).join('')}</div><div class="sidebar-bottom"><span class="small-brand">XM LLC</span><a href="privacy.html">${t('Privacy & data','隐私与数据')}</a><a href="../index.html#contact">${t('Contact support','联系支持')}</a><p>${t('A little idea. A new sound.','让每一个想法，都有声音。')}</p></div>`;
   const views={clone:renderClone,voices:renderVoices,vlog:renderVlog,dub:renderDub,cover:renderCover,music:renderMusic,assistant:renderAssistant,creations:renderCreations,account:renderAccount};
-  workspace.innerHTML=featureAvailable(state.route)?views[state.route]():renderComingSoon(state.route); workspace.setAttribute('aria-busy','false');
+  const landing = !state.session.user && !location.hash;
+  document.body.classList.toggle('ad-landing',landing);
+  workspace.innerHTML=landing ? renderLanding() : featureAvailable(state.route)?views[state.route]():renderComingSoon(state.route); workspace.setAttribute('aria-busy','false');
+  renderConsent();
+  watchPricing(workspace.querySelector('[data-pricing]'));
   renderJobs();
   if(state.route!==state.navShownRoute){state.navShownRoute=state.route;const active=$('#sidebar .nav-item.active');if(active?.scrollIntoView&&window.innerWidth<=700)active.scrollIntoView({block:'nearest',inline:'center'});}
   if(focusID) {const input=document.getElementById(focusID); if(input&&!input.disabled){input.focus({preventScroll:true});if(selection&&input.setSelectionRange)try{input.setSelectionRange(...selection);}catch{}}}
@@ -399,7 +463,7 @@ function renderCreations() {
 function renderAccount() {
   const user=state.session.user, ent=state.session.entitlements||{};
   const enabled=!!state.config?.billing_enabled;
-  const pricing=enabled&&state.prices.length?state.prices.map(price=>`<article class="price-card"><span class="pill">${t('MONTHLY MEMBERSHIP','月会员')}</span><h3>${esc(priceLabel(price))}<small> / ${price.interval==='year'?t('year','年'):t('month','月')}</small></h3><p>${t('Voice generation and the cover access listed for your account. Final price and renewal terms appear at checkout.','包含账户列出的语音生成和翻唱权限。最终价格及续费条款以付款页面为准。')}</p>${button('checkout',ent.speech?t('Access is active','使用权限已生效'):t('Subscribe securely','订阅月会员'),{id:price.id,tone:'primary',isDisabled:busy('billing')||!!ent.speech})}</article>`).join(''):`<div class="inline-note">${enabled?(user?t('Membership pricing is temporarily unavailable. Refresh Account or contact support.','会员价格暂不可用，请刷新账户或联系支持。'):t('Sign in to view the current subscription price.','登录后查看当前订阅价格。')):t('Web subscriptions are not available yet. Your current account permissions are shown above.','网页订阅尚未开放，当前账号权限以此页面显示为准。')} ${user||!enabled?'<span class="support-code">(WEB_BILLING_UNAVAILABLE)</span>':''}</div>`;
+  const pricing=pricingCards();
   return pageHeading(t('Your studio account.','你的创作账号。'),t('Use Google to sign in. Your first successful sign-in creates your studio account.','使用 Google 登录，首次成功登录会自动创建创作账号。'))+
     `<div class="account-grid">${panel(user?t('Signed in','已登录'):t('Continue with Google','使用 Google 继续'),user?
       `<div class="profile-summary"><span class="profile-avatar">${esc(user.name?.[0]?.toUpperCase()||'G')}</span><div><h2>${esc(user.name||t('Studio member','创作用户'))}</h2><p>${esc(user.email||'')}</p></div></div><p class="field-note">${t('This Google account owns the projects, voices and creations saved here. It does not automatically link an Apple account.','此 Google 账号拥有在此保存的项目、声音和作品，不会自动关联 Apple 账号。')}</p><div class="stack-actions">${button('refresh-session',t('Refresh account status','刷新账户状态'))}${button('logout',t('Sign out','退出登录'),{tone:'text danger',isDisabled:busy('auth')})}</div>`:
@@ -468,7 +532,6 @@ async function refreshData({replaceProject=false}={}) {
   const selectedID=state.currentProject?.id||state.selectedProjectID;
   if(selectedID&&(!state.projectDirty||replaceProject)) {state.currentProject=state.projects.find(p=>p.id===selectedID)||null;state.projectDirty=false;}
   state.selected=state.selected.filter(id=>state.creations.some(c=>c.id===id));
-  if(state.config?.billing_enabled)try{const prices=items(await request('/billing/prices'));if(currentUserID()===owner)state.prices=prices;}catch(error){if(error.status!==401&&currentUserID()===owner)state.prices=[];}
 }
 async function loadSession() {
   const before=currentUserID();const session=await request('/session',{allowAnonymous:true});const next=session?.user?.id||null;
@@ -494,9 +557,10 @@ async function initialize() {
   if(state.session.user) {
     setDraftOwner(currentUserID());restoreJobHints(restoreLocal());await refreshData();
   }
-  if(state.config?.billing_enabled&&!state.prices.length)try{state.prices=items(await request('/billing/prices',{allowAnonymous:true}));}catch{}
+  configureMarketing(state.config?.meta_pixel_id);
+  flushWithdrawals().catch(showError);
   render();if(state.configError)showError(state.configError);
-  if(new URLSearchParams(location.search).has('checkout')||new URLSearchParams(location.search).has('billing'))verifyPaymentReturn();
+  if(paymentOutcome)verifyPaymentReturn();
 }
 function clearAccount() {
   flushLocal();state.googleGeneration++;for(const timer of state.timers.values())clearTimeout(timer);state.timers.clear();state.polling.clear();state.dismissedJobs.clear();
@@ -529,9 +593,14 @@ async function prepareGoogleSignIn() {
 async function completeGoogleSignIn(credential,csrf) {
   if(!credential)return;
   await run('auth',async()=>{
-    await request('/auth/google',{method:'POST',body:{credential,csrf_token:csrf},allowAnonymous:true});
+    const registered = await request('/auth/google',{method:'POST',body:{credential,csrf_token:csrf, ...(state.config && 'meta_pixel_id' in state.config ? {marketing:attribution()} : {})},allowAnonymous:true});
+    if (registered.registration_event_id) track('CompleteRegistration',{},registered.registration_event_id);
     await loadSession();if(!state.session.user)throw new StudioError('WEB_GOOGLE_VERIFICATION');
     await refreshData();
+    if (pendingTier) {
+      const tier = pendingTier; pendingTier = '';
+      if (!state.session.entitlements?.speech) { await startCheckout(tier); return; }
+    }
     saveLocal();notify(t('You are signed in. Your studio is ready.','登录成功，可以继续创作。'));navigate(state.returnRoute||'clone');state.returnRoute=null;
   });
 }
@@ -545,7 +614,7 @@ async function submitJob(key,path,payload,{formData=null,projectID=null}={}) {
   const id=requestID(key,projectID?{...payload,project_id:projectID}:payload);let body;
   if(formData){formData.set('request_id',id);body=formData;}else body={...payload,request_id:id};
   let response;
-  try{response=await request(path,{method:'POST',body});}
+  try{response=await request(path,{method:'POST',body,requestID:formData && state.config?.tiers && ['/vlogs','/dubs'].includes(path) ? id : undefined});}
   catch(error){
     // A 4xx means the server refused and started nothing: a retry should get a fresh ID.
     // Timeouts, conflicts, rate limits and 5xx keep the ID, since the job may exist and must not be started twice.
@@ -651,21 +720,34 @@ async function renderProject(){if(!requireUser())return;if(projectNeedsMissingVo
 function chooseProject(id){if(state.projectDirty&&!confirm(t('Discard unsaved edits and open another project?','放弃当前未保存修改并打开其他项目？')))return;state.currentProject=state.projects.find(p=>p.id===id)||null;state.selectedProjectID=id||null;state.projectDirty=false;state.forms.assistant.revision='';state.forms.assistant.target='';saveLocal();render();}
 function newProject(mode=state.forms.assistant.mode){if(state.projectDirty&&!confirm(t('Keep the saved project and discard these unsaved edits?','保留已保存的项目，并放弃当前未保存修改？')))return;state.currentProject=null;state.selectedProjectID=null;state.projectDirty=false;state.forms.assistant={...state.forms.assistant,mode,title:'',prompt:'',revision:'',target:''};saveLocal();render();}
 
-async function billingRedirect(path,body={}){
+async function startCheckout(tier) {
+  const plan = plans().find(p=>p.tier===tier && p.available);
+  if (!plan) throw new StudioError('WEB_BILLING_NOT_CONFIGURED');
+  if (!state.session.user) { pendingTier = tier; navigate('account'); return; }
+  await billingRedirect('/billing/checkout',{tier,marketing:attribution()},plan);
+}
+async function billingRedirect(path,body={},plan=null){
   if(!requireUser())return;
   if(!state.config?.billing_enabled)throw new StudioError('WEB_BILLING_NOT_CONFIGURED');
   const response=await request(path,{method:'POST',body});let url;try{url=new URL(response.url);}catch{throw new StudioError('WEB_BILLING_URL');}
   if(url.protocol!=='https:'||!['checkout.stripe.com','billing.stripe.com'].includes(url.hostname))throw new StudioError('WEB_BILLING_URL');
+  if (plan) track('InitiateCheckout',{content_name:plan.name,tier:plan.tier,value:plan.unit_amount/100,currency:plan.currency.toUpperCase()});
   flushLocal();location.assign(url.href);
 }
 async function verifyPaymentReturn(){
-  const params=new URLSearchParams(location.search),outcome=params.get('checkout')||params.get('billing');
-  params.delete('checkout');params.delete('billing');history.replaceState(null,'',`${location.pathname}${params.toString()?'?'+params:''}${location.hash}`);
+  const outcome=paymentOutcome;
   if(outcome==='cancelled'||outcome==='cancel'){notify(t('Checkout was closed. Your account access has not been changed by this page.','付款页面已关闭，本页面不会自行更改账户权限。'));return;}
   if(outcome!=='success')return;
   navigate('account');notify(t('Checking your payment with the service…','正在向服务核对付款状态…'));
   for(let attempt=0;attempt<6;attempt++){
-    try{await loadSession();render();if(state.session.user&&state.session.entitlements?.speech){notify(t('Your membership access is active.','会员权限已生效。'));return;}}catch{}
+    try{
+      await loadSession();render();
+      const receipt = state.session.user && returnAttempt ? await request('/billing/receipt/'+encodeURIComponent(returnAttempt)) : null;
+      if(receipt?.paid && receipt.event_id) {
+        const {value,currency,content_name} = receipt;
+        track('Purchase',{value,currency,content_name},receipt.event_id);
+      }
+      if(state.session.user && state.session.entitlements?.speech && (!returnAttempt || receipt?.paid)){notify(t('Your membership access is active.','会员权限已生效。'));return;}}catch{}
     await new Promise(resolve=>setTimeout(resolve,2000));
   }
   notify(t('Payment confirmation is still pending. Refresh Account shortly; do not pay again to retry. (WEB_PAYMENT_PENDING)','付款确认仍在处理中，请稍后刷新账户；无需重复付款。（WEB_PAYMENT_PENDING）'),true);
@@ -675,7 +757,13 @@ document.addEventListener('click',event=>{
   const target=event.target.closest('[data-action]');if(!target||target.disabled)return;
   const {action,id}=target.dataset;event.preventDefault();
   if(routes.includes(action)){navigate(action);return;}
-  const immediate={language:()=>{setLanguage(getLanguage()==='zh'?'en':'zh');render();},'voice-filter':()=>{state.voiceFilter=id;render();},'creation-filter':()=>{state.creationFilter=id;render();},'add-voice':openVoiceDialog,'close-voice':closeVoiceDialog,
+  if (action==='cookie-settings') { settingsOpen=true; renderConsent(); $('#marketing-choice button').focus(); return; }
+  if (action==='accept-marketing' || action==='reject-marketing') {
+    settingsOpen=false;
+    Promise.resolve(chooseMarketing(action==='accept-marketing'?'accept':'reject')).catch(showError);
+    renderConsent(); watchPricing(workspace.querySelector('[data-pricing]')); return;
+  }
+  const immediate={'start-google':()=>{pendingTier='';state.returnRoute='vlog';navigate('account');},language:()=>{setLanguage(getLanguage()==='zh'?'en':'zh');render();},'voice-filter':()=>{state.voiceFilter=id;render();},'creation-filter':()=>{state.creationFilter=id;render();},'add-voice':openVoiceDialog,'close-voice':closeVoiceDialog,
     'use-voice':()=>{state.forms.clone.voice_id=id;saveLocal();navigate('clone');},'close-video':closeVideoDialog,
     'vlog-style':()=>{state.forms.vlog.style=id;saveLocal();render();},'vlog-genre':()=>{state.forms.vlog.genre=id;saveLocal();render();},'vlog-mode':()=>{state.forms.vlog.mode=id;saveLocal();render();},'vlog-engine':()=>{state.forms.vlog.engine=id;saveLocal();render();},
     'new-vlog':()=>{if(state.vlogDirty&&!confirm(t('Discard unsaved script edits?','放弃未保存的脚本修改？')))return;state.currentVlogID=null;state.vlogDraft=null;state.vlogDirty=false;saveLocal();render();},
@@ -720,9 +808,9 @@ document.addEventListener('click',event=>{
     'cancel-job':async()=>{if(!confirm(t('Cancel this task? Finished project parts will be kept.','取消此任务？项目中已完成的片段会保留。')))return;const job=await request(`/jobs/${encodeURIComponent(id)}`,{method:'DELETE'});state.jobs.set(id,{...state.jobs.get(id),...(job?.job||job),status:job?.status||'cancelled'});await refreshData();saveLocal();},
     refresh:()=>refreshData(),'refresh-session':async()=>{await loadSession();await refreshData();notify(t('Account status refreshed.','账户状态已刷新。'));},
     logout:async()=>{await request('/auth/logout',{method:'POST',body:{}});window.google?.accounts?.id?.disableAutoSelect();clearAccount();navigate('account');},
-    checkout:()=>billingRedirect('/billing/checkout',{price_id:id}),'billing-portal':()=>billingRedirect('/billing/portal'),
+    'choose-tier':()=>startCheckout(id),'billing-portal':()=>billingRedirect('/billing/portal'),
   };
-  if(handlers[action])return run(({ 'generate-music':'music','generate-cover':'cover','generate-dub':'dub','view-transcript':'transcript','generate-vlog-script':'vlog-script','rewrite-script':'vlog-script','save-script':'vlog-save','render-vlog':'vlog-render','delete-vlog':'vlog-save','plan-project':'project-plan','revise-project':'project-plan','render-project':'project-render','save-project':'project-save','upload-voice':'voice-upload',checkout:'billing','billing-portal':'billing',logout:'auth'}[action]||action),handlers[action]);
+  if(handlers[action])return run(({ 'generate-music':'music','generate-cover':'cover','generate-dub':'dub','view-transcript':'transcript','generate-vlog-script':'vlog-script','rewrite-script':'vlog-script','save-script':'vlog-save','render-vlog':'vlog-render','delete-vlog':'vlog-save','plan-project':'project-plan','revise-project':'project-plan','render-project':'project-render','save-project':'project-save','upload-voice':'voice-upload','choose-tier':'billing','billing-portal':'billing',logout:'auth'}[action]||action),handlers[action]);
 });
 function moveSelection(id,delta){const at=state.selected.indexOf(id),to=at+delta;if(at<0||to<0||to>=state.selected.length)return;[state.selected[at],state.selected[to]]=[state.selected[to],state.selected[at]];render();}
 
@@ -756,6 +844,7 @@ $('#player-close').addEventListener('click',stopPlayer);
 $('#voice-dialog').addEventListener('cancel',()=>{if(state.recording)stopRecording();});
 $('#video-dialog').addEventListener('close',()=>{const player=$('#video-dialog').querySelector('video');if(player){player.pause();player.removeAttribute('src');player.load();}if(state.videoObjectURL)URL.revokeObjectURL(state.videoObjectURL);state.videoObjectURL=null;});
 $('#player').addEventListener('error',()=>notify(t('This audio could not be played. Try downloading it or refresh the item. (WEB_AUDIO_PLAYBACK)','无法播放此音频，请尝试下载，或刷新后重试。（WEB_AUDIO_PLAYBACK）'),true));
+window.addEventListener('marketingchange',()=>{renderConsent();watchPricing(workspace.querySelector('[data-pricing]'));});
 window.addEventListener('hashchange',()=>{state.route=routes.includes(location.hash.slice(1))?location.hash.slice(1):'clone';render();window.scrollTo({top:0});});
 window.addEventListener('pagehide',()=>{flushLocal();if(state.recording)stopRecording();});
 initialize().catch(showError);

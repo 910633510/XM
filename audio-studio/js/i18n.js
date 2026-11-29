@@ -1,7 +1,7 @@
 const KEY = 'xsimple-studio-language';
 let language = (() => {
   try { const saved = localStorage.getItem(KEY); if (saved === 'en' || saved === 'zh') return saved; } catch {}
-  return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return 'en';
 })();
 
 export const getLanguage = () => language;
