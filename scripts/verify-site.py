@@ -20,10 +20,18 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 
-DEFAULT_BASELINE = "1dd864751ecf185cd544a08c54cd607a830918cf"
-PRODUCTS = {
-    "xSimple VPN", "xVoice Clone", "AI Song Cover", "xsimple Life Goal",
-    "Landuo", "xStock Monitor",
+DEFAULT_BASELINE = "ea85318eebedb156c0793d40fa5fcb2625a01679"
+CATALOG = {
+    "games": {
+        "VR Sports Center", "Chain Rift", "VR Amazing Bathroom",
+        "English Duel: Picture Words", "WatchDice", "Four Kingdoms",
+    },
+    "products": {
+        "xSimple VPN: One-Tap Connect", "Xsimple AI Voice Clone Studio",
+        "Xsimple Audio Studio", "AI Song Cover Studio", "xSimple TalkCue",
+        "Crate Check: Vinyl Collection", "AI Real-Time Counter", "CountScope: Photo Counter",
+        "xsimple Life Goal", "xSimple 声音克隆",
+    },
 }
 MARKETING_PAGES = {
     "index.html", "products.html", "xsimple.html", "xvoice.html", "four-kingdoms.html",
@@ -225,17 +233,28 @@ def verify(root: Path, baseline: str) -> int:
 
     home = documents.get("index.html")
     if home:
-        cards = [element for element in home.elements if "xm-product-card" in (element.attrs.get("class") or "").split()]
-        headings = []
-        for card in cards:
-            card_headings = [" ".join(element.text().split()) for element in card.descendants() if element.tag in {"h1", "h2", "h3", "h4", "h5", "h6"}]
-            if len(card_headings) != 1:
-                errors.append(f"index.html:{card.line}: product card requires one product heading, found {card_headings!r}")
-            headings.extend(card_headings)
-        if len(cards) != 6 or Counter(headings) != Counter(PRODUCTS):
-            errors.append(f"index.html: expected six named .xm-product-card entries, found {headings!r}")
+        for section_id, expected in CATALOG.items():
+            sections = [element for element in home.elements if element.attrs.get("id") == section_id]
+            if len(sections) != 1:
+                errors.append(f"index.html: expected one catalog section #{section_id}")
+                continue
+            cards = [
+                element for element in sections[0].descendants()
+                if "xm-product-card" in (element.attrs.get("class") or "").split()
+            ]
+            headings = []
+            for card in cards:
+                card_headings = [
+                    " ".join(element.text().split()) for element in card.descendants()
+                    if element.tag == "h3"
+                ]
+                if len(card_headings) != 1:
+                    errors.append(f"index.html:{card.line}: expected one product heading, found {card_headings!r}")
+                headings.extend(card_headings)
+            if len(cards) != len(expected) or Counter(headings) != Counter(expected):
+                errors.append(f"index.html #{section_id}: expected {sorted(expected)!r}, found {headings!r}")
         old_home = Document(original_index)
-        legacy_ids = {"top", "products", "solutions", "platform", "about", "leadership", "compliance", "contact", "privacy", "terms"}
+        legacy_ids = {"top", "games", "products", "apps", "solutions", "platform", "about", "leadership", "compliance", "contact", "privacy", "terms"}
         legacy_ids.update(element_id for element_id in old_home.ids if element_id.endswith("-privacy-report"))
         for element_id in sorted(legacy_ids - home.ids.keys()):
             errors.append(f"index.html: missing legacy anchor #{element_id}")
@@ -251,7 +270,7 @@ def verify(root: Path, baseline: str) -> int:
                     errors.append(f"index.html: #{section_id} must be collapsed by default")
                 elif not any(isinstance(child, Element) and child.tag == "summary" and child.text().strip() for child in ancestor.children):
                     errors.append(f"index.html: #{section_id} wrapper requires a summary label")
-    notes.append("six product cards, legacy home/report anchors, and closed native legal disclosures checked")
+    notes.append("game and app catalogs, legacy home/report anchors, and closed native legal disclosures checked")
 
     for source in sorted(MARKETING_PAGES & documents.keys()):
         document = documents[source]
