@@ -203,3 +203,6 @@ details[open] .faq-plus::after { transform: rotate(0); }
   :root { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+.ultra-preview { padding-bottom: 64px; scroll-margin-top: 72px; }
+.ultra-preview .platform-description, .ultra-preview .platform-footnote { max-width: 72ch; }
