@@ -21,13 +21,13 @@
   <header>
     <div class="eyebrow">AI Real-Time Counter · AI实时计数器</div>
     <h1>使用帮助<br><span lang="en">Support</span></h1>
-    <p class="meta">适用：iPhone，iOS 17 及以上 · 1.0.5 支持月订阅并保留原有购买权益 · 界面和 CSV 字段支持简体中文、英文 · 更新：2026-10-27</p>
+    <p class="meta">适用：iPhone，iOS 17 及以上 · 按月订阅，符合条件的老用户保留权益 · 界面和 CSV 字段支持简体中文、英文 · 更新：2026-12-16</p>
     <nav aria-label="页面导航"><a href="#chinese">简体中文</a><a href="#english" lang="en">English</a><a href="flowcount-privacy.html">隐私政策 / Privacy</a></nav>
   </header>
 
   <article id="chinese" lang="zh-Hans">
     <h2>快速开始</h2>
-    <p class="summary">固定手机，选择“过线计数”或“区域通行”，设置范围和方向后开始统计。AI实时计数器支持摄像头画面和相册视频。区域通行等新增设置适用于 1.0.2；旧版仍可使用过线计数。</p>
+    <p class="summary">固定手机，选择“过线计数”或“区域通行”，设置范围和方向后开始统计。AI实时计数器支持摄像头画面和相册视频。统计开始后可在视频画面中查看双向总数。空间不足时，总数会显示在画面外。</p>
     <ol>
       <li>在首页选择“实时检测”，允许摄像头权限；或选择“导入视频”，从相册选取一段视频。</li>
       <li>过线模式中，选择“计数线”后拖动黄色端点，让线横跨目标路径。A、B 表示线的两侧，并非两个端点；可切换 A/B 两侧，选择双向、仅 A→B 或仅 B→A。</li>
@@ -44,7 +44,7 @@
     <p>区域通行以目标检测框底边中点判断进出。框外需要留出可见空间，以观察进入前和离开后的轨迹。开始时已在框内的目标，需要下一次完整通行才会计数。环岛可选择清楚可见的一段路径，把进入边设为 A、离开边设为 B。</p>
     <p>过线模式也可启用矩形范围，只有底边中点在范围内的目标才参与过线统计；进入矩形本身不会增加次数。选择单向计数可排除不需要的方向。</p>
     <p>“远景增强”只分析蓝色检测区，将该区域的目标输入尺度放大约 2 倍；区域外不检测。把计数线或通行框放在蓝色区内，通行框外仍需保留观察空间。过小或被遮挡的目标依然可能漏检。</p>
-    <p>“自行车需移动确认”有助于减少固定机位下路面自行车标记造成的计数，但不能保证完全消除；刚从静止启动的真实自行车可能较晚计数。当前模型没有快递电动三轮车专用类别，可能识别为卡车或摩托车，请人工复核。</p>
+    <p>应用会自动检查自行车的移动情况，以减少路面标记造成的误计。自行车刚起步时可能稍晚计入。当前模型没有快递电动三轮车专用类别，可能识别为卡车或摩托车，请人工复核。</p>
 
     <h3>如何减少漏计或重复</h3>
     <p>保持手机固定，选择光线充足、目标较大且遮挡较少的场景，并让计数线远离画面边缘。过线判断依据目标框底边中心；不要把线放在只露出目标局部的位置。密集遮挡、远处小目标、弱光和镜头移动都会影响结果。请人工复核重要统计。</p>
@@ -59,16 +59,17 @@
     <h3>导出与删除</h3>
     <p>CSV 包含分类双向分钟汇总、计数事件、计数设置及摄像头统计间断，不包含原始画面。1.0.2 记录区域、边分组、方向等设置，并区分区域通行事件；旧会话保留原有含义。1.0.1 及以上版本的字段随 App 语言使用简体中文或英文。分钟索引从 0 开始，使用兼容 UTF-8 的表格软件打开即可。</p>
     <p>在“历史记录”中使用编辑或滑动删除会话。删除记录不会撤回已经导出的 CSV；请在文件 App 或所选接收方中自行删除副本。详见<a href="flowcount-privacy.html">隐私政策</a>。</p>
+    <p>从 1.0.9 版起，Apple 可在不使用广告标识符的情况下衡量广告带来的安装。只有你允许跟踪，应用才会通过 TikTok SDK 发送安装和启动事件。可在“设置 → 隐私与安全性 → 跟踪”中关闭跟踪，不影响计数、恢复购买或导出。</p>
 
     <h3>购买与联系支持</h3>
-    <p>1.0.4 及更早版本曾以付费下载形式提供，也曾开放免费获取。1.0.5 起，在转为免费下载后，新用户使用月度订阅开启摄像头计数和视频分析。符合条件的新订阅用户通过 Apple 确认订阅后可免费试用 3 天，之后美区每月 US$9.99、中国大陆每月 ¥18；其他地区以 Apple 显示的本地价格为准。订阅每月自动续费，除非在续费前取消，可在 Apple 账户的订阅设置中管理。</p><p>切换期间 App Store 可能仍显示付费下载。符合条件的既有应用获取（含过渡期间的付费下载）保留计数权益，无需重复订阅。请使用原 Apple 账户，在“使用权益与订阅”中选择“恢复购买”；必要时联网完成验证。系统不能确认旧购买时会提示重试。历史记录与 CSV 导出不要求有效订阅。</p><p>应用版本和当前下载价以所在地区 App Store 为准。购买与退款由 Apple 处理，可访问<a href="https://reportaproblem.apple.com/">Apple 购买问题页面</a>。识别在设备本地运行；购买、恢复和权益验证可能需要联网。</p>
+    <p>1.0.4 及更早版本曾以付费下载形式提供，也曾开放免费获取。应用现已免费下载。新用户使用月度订阅开启摄像头计数和视频分析。符合条件的新订阅用户通过 Apple 确认订阅后可免费试用 3 天，之后美区每月 US$9.99、中国大陆每月 ¥18；其他地区以 Apple 显示的本地价格为准。订阅每月自动续费，除非在续费前取消。可在 Apple 账户的订阅设置中管理。</p><p>在切换为订阅制前已获取应用的用户，包括在免费期间领取的用户，保留完整计数权益，无需重复订阅。请使用原 Apple 账户，在“使用权益与订阅”中选择“恢复购买”；必要时联网完成验证。系统不能确认旧购买时会提示重试。历史记录与 CSV 导出不要求有效订阅。</p><p>应用版本和当前下载价以所在地区 App Store 为准。购买与退款由 Apple 处理，可访问<a href="https://reportaproblem.apple.com/">Apple 购买问题页面</a>。识别在设备本地运行；购买、恢复和权益验证可能需要联网。</p>
     <p>如需帮助，请通过<a href="https://www.xmaillc.com/#contact">联系页面</a>联系 XM LLC，并注明“AI Real-Time Counter / AI实时计数器”、iPhone 型号、iOS 版本和复现步骤。无需提供密码、支付凭据或含他人隐私的视频。</p>
     <p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准使用条款</a></p>
   </article>
 
   <article id="english" lang="en">
     <h2>Quick start</h2>
-    <p class="summary">Keep the camera fixed, choose Line crossing or Region transit, then set the area and direction before starting. AI Real-Time Counter analyzes the iPhone camera or a saved video. Region transit and the new settings described here apply to version 1.0.2; older versions retain line counting. The interface and CSV headings support English and Simplified Chinese.</p>
+    <p class="summary">Keep the camera fixed, choose Line crossing or Region transit, then set the area and direction before starting. AI Real-Time Counter analyzes the iPhone camera or a saved video. Once counting begins, directional totals appear on the video when space allows and outside it on smaller layouts. The interface and CSV headings support English and Simplified Chinese.</p>
     <ol>
       <li>Choose Live counting and allow camera access, or Import video to select a video from Photos.</li>
       <li>In Line crossing mode, select Line and drag the yellow endpoints across the expected path. A and B mark the two sides of the line, not its endpoints. Flip A/B to swap them, then select Both ways, A→B only, or B→A only.</li>
@@ -85,7 +86,7 @@
     <p>Region transit follows the bottom-center of each object's box. Leave visible space outside the rectangle to observe the path before entry and after exit. An object already inside when counting starts needs a new complete journey to count. For a roundabout, select a clearly visible section of the route, with the entry edge assigned to A and the exit edge to B.</p>
     <p>Line crossing can also be limited to a rectangle: only objects with their bottom-center point inside it can count across the line. Entering that rectangle alone adds no count. Select a single counting direction to exclude the other direction.</p>
     <p>Distant targets analyzes only the blue detection area at approximately 2× input scale. Objects outside it are not detected. Keep the line or transit rectangle inside the blue area, with visible space outside the transit edges. Very small or occluded targets may still be missed.</p>
-    <p>Require bicycle movement helps reduce counts from stationary bicycle markings when the camera is fixed, but cannot guarantee their removal. A real bicycle starting from rest may take longer to count. The current model has no dedicated electric cargo tricycle class and may label one as a truck or motorcycle. Check important results manually.</p>
+    <p>The app checks bicycle movement automatically to reduce false counts from painted lane markings. A real bicycle starting from rest may take longer to count. The current model has no dedicated electric cargo tricycle class and may label one as a truck or motorcycle. Check important results manually.</p>
 
     <h3>Improving counting conditions</h3>
     <p>Use a fixed camera, good lighting, clear subjects, and limited obstruction. Keep the line away from frame edges. Crossing detection follows the bottom-center of each object's box, so avoid a position where only part of the object is visible. Crowds, small distant subjects, low light, and camera movement can cause missed or repeated counts. Check important results manually.</p>
@@ -102,7 +103,8 @@
     <p>Use Edit or swipe to delete a session in History. Deletion does not recall exported CSV files; delete those copies in Files or at the selected recipient. See the <a href="flowcount-privacy.html">privacy policy</a> for details.</p>
 
     <h3>Purchase and contact</h3>
-    <p>Versions 1.0.4 and earlier were offered as paid downloads, with a period of free availability. From version 1.0.5, after the switch to free download, new customers use a monthly subscription for camera counting and video analysis. Eligible new subscribers can confirm with Apple to start a 3-day free trial, followed by US$9.99 per month in the US or ¥18 per month in China mainland. Other storefronts use the local price displayed by Apple. The subscription renews automatically each month unless canceled before renewal; manage it in your Apple Account subscription settings.</p><p>The App Store may still show a download price during the transition. Eligible earlier app acquisitions, including paid downloads during the transition, retain counting access without another subscription. Use your original Apple Account and Restore purchases in Access &amp; subscriptions, connecting to the internet if verification is needed. If your earlier purchase cannot be verified, the app asks you to retry. Saved history and CSV export remain available without an active subscription.</p><p>Refer to your App Store storefront for the available version and current download price. Apple handles purchases and refunds through its <a href="https://reportaproblem.apple.com/">purchase support page</a>. Recognition runs on the device; purchasing, restoring and verifying access may require an internet connection.</p>
+    <p>Starting with version 1.0.9, Apple can measure ad-driven installs without using your advertising identifier. The app sends install and launch events through the TikTok SDK only if you allow tracking. You can turn tracking off in Settings → Privacy &amp; Security → Tracking without affecting counting, restoring purchases or exporting results.</p>
+    <p>Versions 1.0.4 and earlier were offered as paid downloads, with a period of free availability. The app is now free to download. New customers need a monthly subscription for camera counting and video analysis. Eligible new subscribers can confirm with Apple to start a 3-day free trial, followed by US$9.99 per month in the US or ¥18 per month in China mainland. Other storefronts use the local price displayed by Apple. The subscription renews automatically each month unless canceled before renewal. Manage it in your Apple Account subscription settings.</p><p>People who got the app before the change to subscriptions retain full counting access, including those who downloaded it during the free period. Use your original Apple Account and Restore purchases in Access &amp; subscriptions, connecting to the internet if verification is needed. If your earlier purchase cannot be verified, the app asks you to retry. Saved history and CSV export remain available without an active subscription.</p><p>Refer to your App Store storefront for the available version and current download price. Apple handles purchases and refunds through its <a href="https://reportaproblem.apple.com/">purchase support page</a>. Recognition runs on the device; purchasing, restoring and verifying access may require an internet connection.</p>
     <p>Contact XM LLC through the <a href="https://www.xmaillc.com/#contact">contact page</a>. Include “AI Real-Time Counter,” your iPhone model, iOS version, and steps to reproduce the issue. Do not send passwords, payment credentials, or private footage of other people.</p>
     <p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></p>
   </article>
