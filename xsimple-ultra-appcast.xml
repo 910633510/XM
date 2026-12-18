@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>xSimpleVPN</title>
+        <item>
+            <title>1.1.2</title>
+            <pubDate>Fri, 18 Dec 2026 14:23:07 -0500</pubDate>
+            <link>https://www.xmaillc.com/xsimple.html#mac-ultra-preview</link>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN Ultra for Mac 1.1.2 (11)
+
+This preview runs on Apple silicon and Intel Macs with macOS 13 or later. It uses the same app and VPN system extension as the standard Mac preview. Quit xSimpleVPN, open the disk image, then drag xSimpleVPN to Applications and choose Replace. Allow the VPN extension in System Settings if prompted.
+
+- Sign in with an eligible XVPN account and open **Ultra** in the toolbar.
+- Choose a local project, then select **Set up and open Claude Code**. If Claude Code is missing, you can approve installation. The app saves the device key in macOS Keychain and starts Claude Code in Terminal without changing global CLI settings.
+- Under **Manage CLI key**, revoke this device’s key or export a private configuration for Claude Desktop (beta). Keep the exported file private. The gateway key does not sign you into a Claude.ai account.
+
+Ultra access is enabled per account. Installing this preview does not activate an entitlement. Ultra checks for updates on its own preview channel.
+]]></description>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ultra-v1.1.2-preview.11/xSimpleVPN-Ultra-1.1.2-universal.dmg" length="28049594" type="application/octet-stream" sparkle:edSignature="KRS7Ht6Bjeg+8B5++2XBkK1WoiLU0WDJR2nR2OQRlaHgJfBlzh2YcwSxmEarYqtIwtGWe4nKDPQ7/ZKWHj0hBA=="/>
+        </item>
+    </channel>
+</rss>
