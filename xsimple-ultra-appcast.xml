@@ -3,23 +3,21 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.2</title>
-            <pubDate>Fri, 18 Dec 2026 14:23:07 -0500</pubDate>
+            <title>1.1.3</title>
+            <pubDate>Fri, 18 Dec 2026 15:35:18 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html#mac-ultra-preview</link>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>1.1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN Ultra for Mac 1.1.2 (11)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN Ultra for Mac 1.1.3 (12)
 
-This preview runs on Apple silicon and Intel Macs with macOS 13 or later. It uses the same app and VPN system extension as the standard Mac preview. Quit xSimpleVPN, open the disk image, then drag xSimpleVPN to Applications and choose Replace. Allow the VPN extension in System Settings if prompted.
+Open **Ultra** after signing in to see remaining Claude subscription usage for the current five-hour and weekly windows. The panel shows local reset times and when the gateway last received usage data. A warning appears below 10% remaining.
 
-- Sign in with an eligible XVPN account and open **Ultra** in the toolbar.
-- Choose a local project, then select **Set up and open Claude Code**. If Claude Code is missing, you can approve installation. The app saves the device key in macOS Keychain and starts Claude Code in Terminal without changing global CLI settings.
-- Under **Manage CLI key**, revoke this device’s key or export a private configuration for Claude Desktop (beta). Keep the exported file private. The gateway key does not sign you into a Claude.ai account.
+These values are shared by logins linked to the same subscription. A missing or expired window stays unavailable until Claude provides a new reading. Refreshing the panel reads the gateway cache and sends no model request.
 
-Ultra access is enabled per account. Installing this preview does not activate an entitlement. Ultra checks for updates on its own preview channel.
+Requires an eligible XVPN account and macOS 13 or later on Apple silicon or Intel. This preview replaces the standard Mac app. Existing Ultra users can check for updates in the app.
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ultra-v1.1.2-preview.11/xSimpleVPN-Ultra-1.1.2-universal.dmg" length="28049594" type="application/octet-stream" sparkle:edSignature="KRS7Ht6Bjeg+8B5++2XBkK1WoiLU0WDJR2nR2OQRlaHgJfBlzh2YcwSxmEarYqtIwtGWe4nKDPQ7/ZKWHj0hBA=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ultra-v1.1.3-preview.12/xSimpleVPN-Ultra-1.1.3-universal.dmg" length="28042033" type="application/octet-stream" sparkle:edSignature="gN6mybgBXjbgEaxDgYsAFQ80LTfcOd0btPN1HgFAxRWfa39sMQTTSNfbjQbD0s8UR3ylmE+viTu0rGM43viqBQ=="/>
         </item>
     </channel>
 </rss>
