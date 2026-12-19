@@ -3,32 +3,25 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.1</title>
-            <pubDate>Sat, 05 Sep 2026 13:12:24 -0400</pubDate>
+            <title>1.1.5</title>
+            <pubDate>Sat, 19 Dec 2026 09:53:39 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html</link>
-            <sparkle:version>10</sparkle:version>
-            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.1.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for macOS 1.1.1 (10)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.5 (14)
 
-This preview adds a native VIP subscription flow for the direct-download Mac app.
+When opened from a disk image, xSimpleVPN offers to install itself in Applications and reopen. The Account view shows VPN Pro and Ultra access separately.
 
-- Subscribe for USD $2.99 per month through Stripe-hosted Checkout.
-- Open Stripe's hosted customer portal to manage payment details or cancel renewal.
-- Activate VIP only after a signed Stripe webhook confirms a settled payment.
-- Revoke only Stripe-derived access after a full refund or unresolved dispute.
-- Keep Apple and permanent administrator VIP grants separate from Stripe billing.
-- Show support codes instead of exposing internal error details.
-- Check for signed updates automatically and install them without downloading a new DMG.
-- Provide a manual Check for Updates command in the application menu.
+**VPN Pro** is USD $2.99 per month. Sign in and open Account to subscribe through Stripe. Pro provides the existing VPN VIP benefits, including access to New York and Singapore. It renews monthly until canceled.
 
-The app is signed with XM LLC's Developer ID and notarized by Apple. The DMG is
-Universal for Apple Silicon and Intel Macs and requires macOS 13 or later.
+- Return to Account to check payment confirmation or refresh your membership on another device.
+- Use Manage billing to update your payment method or cancel renewal.
+- An existing permanent VIP membership does not require a Pro subscription. Pro does not include Claude access.
 
-Connection testing is still in progress, so this remains a preview release and
-is not recommended for critical connectivity.
+Requires macOS 13 or later on Apple silicon or Intel. Drag xSimpleVPN to Applications and start it there. This is the VPN-only edition. It replaces the Ultra app.
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-v1.1.1-preview.10/xSimpleVPN-1.1.1-universal.dmg" length="27766466" type="application/octet-stream" sparkle:edSignature="EdLZZPWYtIPVNd2x6Kxue3/JoeUBfKOD6ftWHNp2d3hRcYiCJWGQvj6OvCS0WE7HDM+iFP8NlMeoMmLn5xaJCA=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-v1.1.5-preview.14/xSimpleVPN-1.1.5-universal.dmg" length="27978514" type="application/octet-stream" sparkle:edSignature="0M98PvjMALt7mfss34nyhOQLfETtp0y2lSUGyFOq/rGz980hvblqsYdCGKX1ER07u+5HZgS50ThSv0EeYzsyCA=="/>
         </item>
     </channel>
 </rss>
