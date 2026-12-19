@@ -3,25 +3,21 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.5</title>
-            <pubDate>Sat, 19 Dec 2026 09:54:41 -0500</pubDate>
+            <title>1.1.6</title>
+            <pubDate>Sat, 19 Dec 2026 16:10:02 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html#mac-ultra-preview</link>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>1.1.5</sparkle:shortVersionString>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.1.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN Ultra for Mac 1.1.5 (14)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN AI for Mac 1.1.6 (15)
 
-When opened from a disk image, xSimpleVPN offers to install itself in Applications and reopen. The Account view shows VPN Pro and Ultra access separately.
+Choose VPN VIP in Account for Singapore and New York. VIP renews at USD $4.99 monthly, $12.99 every three months or $45.99 yearly. Existing subscriptions retain their original price.
 
-**VPN Pro** is USD $2.99 per month. Sign in and open Account to subscribe through Stripe. Pro provides the existing VPN VIP benefits, including access to New York and Singapore. It renews monthly until canceled.
+AI Pro is a separate $29.99 monthly membership for the AI workspace and Claude Code with shared usage limits. It does not include VPN VIP. AI requires the AI edition and is unavailable on restricted networks. Existing access and device keys are preserved.
 
-- Return to Account to check payment confirmation or refresh your membership on another device.
-- Use Manage billing to update your payment method or cancel renewal.
-- An existing permanent VIP membership does not require a Pro subscription. Pro does not include Claude access.
-
-Requires macOS 13 or later on Apple silicon or Intel. Drag xSimpleVPN to Applications and start it there. Open the Ultra workspace from the sidebar or from the toolbar when the sidebar is hidden. Ultra replaces the standard app. Separately authorized Ultra access is unchanged.
+Manage renewal in Account. Requires macOS 13 or later. Install in Applications. Only one Mac edition can be installed at a time.
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ultra-v1.1.5-preview.14/xSimpleVPN-Ultra-1.1.5-universal.dmg" length="27135508" type="application/octet-stream" sparkle:edSignature="Nnwf+1HNE1q3lz/1GP0eh4LBGaYhtkLFdsG9EcqLZctoMHMjXvKlbUYREz4s3+gEFzOeIKExgz6QHtgDNti2BQ=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ai-v1.1.6-preview.15/xSimpleVPN-AI-1.1.6-universal.dmg" length="27839206" type="application/octet-stream" sparkle:edSignature="y4Wcq8zYi2SbAjYgNw0y9iIVpxvY9f+XH3hFYgeyjasF6qyYRRdaKz9qHwJ4eLaaZ7O+HE8v+e4ujjdJTSyvCg=="/>
         </item>
     </channel>
 </rss>

@@ -1,8 +1,8 @@
 {
-  "version": "2.0.41",
+  "version": "2.0.44",
   "minimum_supported_version": "2.0.0",
   "download_url": "https://www.xmaillc.com/xsimple.html#windows-download",
   "release_notes_url": "https://www.xmaillc.com/xsimple.html#windows-download",
-  "sha256": "0eea1fcbb359721605fa6e2ce39ceff610294bb329ddea2978e83b87b03417e5",
+  "sha256": "cd2a5386b382f09a2402bd51ce32b4b5dc3f971b972a90e18b4eb2c5e95cd1f7",
   "channel": "preview"
 }
