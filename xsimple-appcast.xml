@@ -3,17 +3,17 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.8</title>
-            <pubDate>Sat, 19 Dec 2026 23:47:00 -0500</pubDate>
+            <title>1.1.10</title>
+            <pubDate>Sun, 20 Dec 2026 00:18:54 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html</link>
-            <sparkle:version>17</sparkle:version>
-            <sparkle:shortVersionString>1.1.8</sparkle:shortVersionString>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>1.1.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.8 (17)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.10 (19)
 
-New accounts verify their email with a six-digit code. Enter it on the same device within ten minutes. Existing accounts can sign in as usual.
+Continue with Google in your browser. Paste the 12-character code into the same app within 3 minutes. Existing password sign-in remains available.
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-v1.1.8-preview.17/xSimpleVPN-1.1.8-universal.dmg" length="28036034" type="application/octet-stream" sparkle:edSignature="LWsE9wnm12TscfdCoowCekA6whanWNYO4TWO/xP4NSKpG1a/lfYLundLDdi784cCTIi71KG3wrJQlPmnjTfBAQ=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-v1.1.10-preview.19/xSimpleVPN-1.1.10-universal.dmg" length="28045441" type="application/octet-stream" sparkle:edSignature="L/9mxHTfKVC0wKRzSy1jK+7eXaGmnjpwxIK8b2ZOO7XMjwhOGiDeY+gj8aZMmoGRpAOnRABhe+KpX0DsnkawBw=="/>
         </item>
     </channel>
 </rss>

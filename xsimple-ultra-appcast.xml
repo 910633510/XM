@@ -3,17 +3,17 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.9</title>
-            <pubDate>Sat, 19 Dec 2026 23:55:57 -0500</pubDate>
+            <title>1.1.10</title>
+            <pubDate>Sun, 20 Dec 2026 00:20:54 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html#mac-ultra-preview</link>
-            <sparkle:version>18</sparkle:version>
-            <sparkle:shortVersionString>1.1.9</sparkle:shortVersionString>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>1.1.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN AI for Mac 1.1.9 (18)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.10 (19)
 
-Shortened the 5-hour limit label. Account limits and reset times are unchanged. New accounts verify their email before signing in.
+Continue with Google in your browser. Paste the 12-character code into the same app within 3 minutes. Existing password sign-in remains available.
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ai-v1.1.9-preview.18/xSimpleVPN-AI-1.1.9-universal.dmg" length="28214551" type="application/octet-stream" sparkle:edSignature="WIC0LSJiPLqxXMau10vCob/08WZvVZPhYq/0EkkbYAX6+PEOGIudPizvXfxVNcwMSmP4X531VqC/Ll3ANapIAA=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ai-v1.1.10-preview.19/xSimpleVPN-AI-1.1.10-universal.dmg" length="28235686" type="application/octet-stream" sparkle:edSignature="ZcvA6QmDjbyJEuvsRmOTxQKljHI7CfmwyabynbMelBxPNLondjhsbNMTHd6rBJjuFKFfJduQE0GZJ7Ztr3CkCQ=="/>
         </item>
     </channel>
 </rss>
