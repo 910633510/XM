@@ -3,21 +3,17 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.6</title>
-            <pubDate>Sat, 19 Dec 2026 16:09:10 -0500</pubDate>
+            <title>1.1.8</title>
+            <pubDate>Sat, 19 Dec 2026 23:47:00 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html</link>
-            <sparkle:version>15</sparkle:version>
-            <sparkle:shortVersionString>1.1.6</sparkle:shortVersionString>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.1.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.6 (15)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.8 (17)
 
-Choose VPN VIP in Account for Singapore and New York. VIP renews at USD $4.99 monthly, $12.99 every three months or $45.99 yearly. Existing subscriptions retain their original price.
-
-AI Pro is a separate $29.99 monthly membership for the AI workspace and Claude Code with shared usage limits. It does not include VPN VIP. AI requires the AI edition and is unavailable on restricted networks. Existing access and device keys are preserved.
-
-Manage renewal in Account. Requires macOS 13 or later. Install in Applications. Only one Mac edition can be installed at a time.
+New accounts verify their email with a six-digit code. Enter it on the same device within ten minutes. Existing accounts can sign in as usual.
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-v1.1.6-preview.15/xSimpleVPN-1.1.6-universal.dmg" length="28003148" type="application/octet-stream" sparkle:edSignature="o9wPoOOBKmvVHNuDusvN5x0tfvTfcy0Iz3Ce/zXxXjf+ayGpy446IkB0gtwfUb/Tx430cR+zg0kSSl8jNbcwAA=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-v1.1.8-preview.17/xSimpleVPN-1.1.8-universal.dmg" length="28036034" type="application/octet-stream" sparkle:edSignature="LWsE9wnm12TscfdCoowCekA6whanWNYO4TWO/xP4NSKpG1a/lfYLundLDdi784cCTIi71KG3wrJQlPmnjTfBAQ=="/>
         </item>
     </channel>
 </rss>
