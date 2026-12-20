@@ -1,11 +1,11 @@
 {
-  "version": "2.0.48",
+  "version": "2.0.49",
   "minimum_supported_version": "2.0.0",
   "download_url": "https://www.xmaillc.com/xsimple.html#ultra-preview",
   "release_notes_url": "https://www.xmaillc.com/xsimple.html#ultra-preview",
-  "sha256": "d33702f60fb7c7c8a42c23218fa5e3ab7f1f68fdfa416eba1d5d901f98454e9c",
+  "sha256": "775a7e383a5566690c58455154e4e584918cc4622edfcc3acd742c307d5dbea8",
   "channel": "ultra-preview",
-  "installer_url": "https://github.com/910633510/XM/releases/download/windows-ultra-v2.0.48-preview/xSimpleVPN-Ultra-Setup-2.0.48-win-x64.exe",
-  "installer_size": 98405353,
-  "installer_signature": "MEUCIQCDjpLRBn1p/aOR1/tNdsqrrq784wrHUS+pC90pddi4WAIgTSdCsBBIMF5yl/fDptWu65CfjFsVzzPfVsm8jkA/TlQ="
+  "installer_url": "https://github.com/910633510/XM/releases/download/windows-ultra-v2.0.49-preview/xSimpleVPN-Ultra-Setup-2.0.49-win-x64.exe",
+  "installer_size": 98395442,
+  "installer_signature": "MEQCIFGbTLb2hqq2jgZB59Ax4ObJwlyV8LVH4MEcd2E/gV5WAiB8zT0pRoLB9gCepG5H+ImNcgBQoIQ0rX3aC91z9ywr3w=="
 }
