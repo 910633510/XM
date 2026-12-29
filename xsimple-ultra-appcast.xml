@@ -3,17 +3,25 @@
     <channel>
         <title>xSimpleVPN</title>
         <item>
-            <title>1.1.10</title>
-            <pubDate>Sun, 20 Dec 2026 00:20:54 -0500</pubDate>
+            <title>1.1.11</title>
+            <pubDate>Mon, 28 Dec 2026 22:47:12 -0500</pubDate>
             <link>https://www.xmaillc.com/xsimple.html#mac-ultra-preview</link>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>1.1.10</sparkle:shortVersionString>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>1.1.11</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN for Mac 1.1.10 (19)
+            <description sparkle:format="markdown"><![CDATA[# xSimpleVPN AI for Mac 1.1.11 (20)
 
-Continue with Google in your browser. Paste the 12-character code into the same app within 3 minutes. Existing password sign-in remains available.
+- You can now disconnect or quit while macOS is preparing the VPN. If the VPN extension does not respond within 30 seconds, the app shows how to retry.
+- When the network extension needs approval, follow the instructions and use Open System Settings.
+- In Diagnostics (⌘⇧D), preview a connection report before sending it to support. Automatic reports for failures and timeouts are optional and off by default. Reports include a short status timeline and version information, without passwords, keys or browsing content.
+
+## 中文
+
+- 修复准备 VPN 期间无法断开或退出的问题。扩展 30 秒未响应时会提示重试。
+- 检测到网络扩展需要授权时，显示开启步骤和「打开系统设置」按钮。
+- 在「诊断」（⌘⇧D）中预览并发送连接报告。可选择在连接失败或超时时自动发送，默认关闭。报告包含简短的状态记录和版本信息，不含密码、密钥或浏览内容。
 ]]></description>
-            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ai-v1.1.10-preview.19/xSimpleVPN-AI-1.1.10-universal.dmg" length="28235686" type="application/octet-stream" sparkle:edSignature="ZcvA6QmDjbyJEuvsRmOTxQKljHI7CfmwyabynbMelBxPNLondjhsbNMTHd6rBJjuFKFfJduQE0GZJ7Ztr3CkCQ=="/>
+            <enclosure url="https://github.com/910633510/XM/releases/download/macos-ai-v1.1.11-preview.20/xSimpleVPN-AI-1.1.11-universal.dmg" length="28311604" type="application/octet-stream" sparkle:edSignature="8/GzgcSR2GLxK8T+bv9U7Ubdj3V988Q0KyGIhyMK7jdr1gK9g+2wcwxo3+xy1+29kc7gC1u74jpO//HNZy9CBg=="/>
         </item>
     </channel>
 </rss>
